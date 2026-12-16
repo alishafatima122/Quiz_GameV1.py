@@ -23,7 +23,7 @@ A beginner-friendly Python quiz application that allows users to answer multiple
 2. Download or clone this repository.
 3. Run the file:
 
-python quiz_v1.py
+python quiz_gamev1.py
 
 ## Technologies Used
 
