@@ -2,6 +2,17 @@
 # Quiz Game
 # language : Python
 #===========================================
+import sys
+
+# Ctrl-D (end of input) makes input() raise EOFError,
+# so we catch it and close the program nicely instead of crashing
+def get_input(prompt):
+    try:
+        return input(prompt)
+    except EOFError:
+        print("\nExiting the quiz game.")
+        sys.exit()
+
 while True:
     questions = [
     "What keyword is used to create a function in Python?",
@@ -28,13 +39,13 @@ while True:
     print("1. Start Quiz")
     print("2. Exit")
 
-    choice = input("Enter your choice: ")
+    choice = get_input("Enter your choice: ")
 
     if choice == '1':
         score = 0
         for i in range(len(questions)):
             print(f"\nQuestion {i + 1}: {questions[i]}")
-            user_answer = input("Your answer: ").strip().lower()
+            user_answer = get_input("Your answer: ").strip().lower()
             if user_answer in answers[i]:
                 print("Correct!")
                 score += 1
