@@ -12,12 +12,13 @@ while True:
      ]
 
 
+    # each question has a list of answers that are accepted
     answers = [
-    "def",
-    "print",
-    "#",
-    "boolean",
-    "while"
+    ["def"],
+    ["print"],
+    ["#"],
+    ["bool", "boolean"],
+    ["while"]
     ]
 
     print("\n===========================")
@@ -34,11 +35,11 @@ while True:
         for i in range(len(questions)):
             print(f"\nQuestion {i + 1}: {questions[i]}")
             user_answer = input("Your answer: ").strip().lower()
-            if user_answer == answers[i]:
+            if user_answer in answers[i]:
                 print("Correct!")
                 score += 1
             else:
-                print(f"Wrong! The correct answer is: {answers[i]}")
+                print(f"Wrong! The correct answer is: {answers[i][0]}")
 
         print(f"\nYour final score is: {score}/{len(questions)}")
 
